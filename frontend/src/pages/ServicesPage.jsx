@@ -7,7 +7,9 @@ export default function ServicesPage() {
 
   const load = () => tenantApi.services().then((d) => setServices(d.services));
 
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();

@@ -19,7 +19,9 @@ export default function SuperAdminPage() {
 
   const load = () => superApi.businesses().then((d) => setBusinesses(d.businesses));
 
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();

@@ -1,0 +1,78 @@
+.inbox-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1rem;
+  min-height: 480px;
+}
+
+.inbox-list {
+  padding: 0;
+  overflow: auto;
+  max-height: 70vh;
+}
+
+.inbox-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.inbox-item:hover,
+.inbox-item.active {
+  background: var(--surface-2);
+}
+
+.inbox-item span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.inbox-chat {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow: auto;
+  max-height: 400px;
+  margin-bottom: 1rem;
+}
+
+.msg {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.msg-user {
+  border-left: 3px solid var(--accent);
+}
+
+.msg-admin {
+  border-left: 3px solid var(--success);
+}
+
+.msg-role {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.chat-input {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.chat-input textarea {
+  flex: 1;
+  resize: none;
+}

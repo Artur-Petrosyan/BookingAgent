@@ -78,3 +78,9 @@ export const widgetApi = {
       body: JSON.stringify(body),
     }).then((r) => r.json()),
 };
+
+export const paymentApi = {
+  status: (paymentRef) => api(`/payments/status/${paymentRef}`),
+  simulate: (paymentRef) =>
+    api(`/payments/simulate/${paymentRef}`, { method: 'POST' }),
+};

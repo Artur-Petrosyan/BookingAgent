@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { Booking } from '../models/Booking.js';
-import { authenticate } from '../middleware/auth.js';
+import { tenantContext } from '../middleware/tenant.js';
 import { asyncHandler, createError } from '../middleware/errorHandler.js';
 import {
   createReservation,
@@ -16,18 +16,12 @@ import {
 
 const router = Router({ mergeParams: true });
 
-router.use(authenticate);
-
-function getBusinessId(req) {
-  if (req.user.role === 'business_admin') return req.user.businessId;
-  return req.params.businessId;
-}
+router.use(tenantContext);
 
 router.get(
   '/',
   asyncHandler(async (req, res) => {
-    const businessId = getBusinessId(req);
-    const filter = { businessId };
+    const filter = { businessId: req.businessId };
     if (req.query.status) filter.status = req.query.status;
     if (req.query.from || req.query.to) {
       filter['services.0.startAt'] = {};
@@ -51,7 +45,7 @@ router.get(
     }
     const ids = Array.isArray(serviceIds) ? serviceIds : serviceIds.split(',');
     const slots = await getAvailableSlots({
-      businessId: getBusinessId(req),
+      businessId: req.businessId,
       branchId,
       serviceIds: ids,
       date,
@@ -64,9 +58,8 @@ router.get(
 router.post(
   '/',
   asyncHandler(async (req, res) => {
-    const businessId = getBusinessId(req);
     const booking = await createReservation({
-      businessId,
+      businessId: req.businessId,
       ...req.body,
       createdBy: 'admin',
     });
@@ -105,7 +98,7 @@ router.post(
   asyncHandler(async (req, res) => {
     const booking = await Booking.findOne({
       _id: req.params.id,
-      businessId: getBusinessId(req),
+      businessId: req.businessId,
     });
     if (!booking) throw createError('Booking not found', 404);
     booking.status = 'confirmed';

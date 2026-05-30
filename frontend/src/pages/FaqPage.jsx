@@ -7,7 +7,9 @@ export default function FaqPage() {
 
   const load = () => tenantApi.faq().then((d) => setFaqs(d.faqs));
 
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();

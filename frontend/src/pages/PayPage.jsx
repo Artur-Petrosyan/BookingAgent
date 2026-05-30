@@ -1,7 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-
-const API = import.meta.env.VITE_API_URL || '/api';
+import { paymentApi } from '../api/client.js';
 
 export default function PayPage() {
   const { paymentRef } = useParams();
@@ -9,18 +8,19 @@ export default function PayPage() {
   const [paid, setPaid] = useState(false);
 
   useEffect(() => {
-    fetch(`${API}/payments/status/${paymentRef}`)
-      .then((r) => r.json())
+    paymentApi
+      .status(paymentRef)
       .then((d) => setBooking(d.booking))
       .catch(() => {});
   }, [paymentRef]);
 
   const simulatePay = async () => {
-    const res = await fetch(`${API}/payments/simulate/${paymentRef}`, { method: 'POST' });
-    if (res.ok) {
+    try {
+      const d = await paymentApi.simulate(paymentRef);
       setPaid(true);
-      const d = await res.json();
       setBooking(d.booking);
+    } catch {
+      /* оплата не прошла — статус брони останется прежним */
     }
   };
 

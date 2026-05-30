@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { tenantApi } from '../api/client.js';
+import './DashboardPage.css';
 
 export default function DashboardPage() {
   const [stats, setStats] = useState({
@@ -54,14 +55,6 @@ export default function DashboardPage() {
           <span className="stat-label">В листе ожидания</span>
         </div>
       </div>
-      <style>{`
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
-        .stat-card { display: flex; flex-direction: column; gap: 0.25rem; }
-        .stat-value { font-size: 2rem; font-weight: 700; color: var(--accent); }
-        .stat-label { color: var(--text-muted); font-size: 0.9rem; }
-        .stat-card.accent .stat-value { color: #e879f9; }
-        .stat-card a { font-size: 0.85rem; margin-top: 0.5rem; }
-      `}</style>
     </div>
   );
 }

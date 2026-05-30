@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Calendar from '../components/Calendar.jsx';
 import { tenantApi } from '../api/client.js';
+import './CalendarPage.css';
 
 export default function CalendarPage() {
   const [view, setView] = useState('week');
@@ -75,14 +76,6 @@ export default function CalendarPage() {
           </div>
         </div>
       )}
-
-      <style>{`
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 100; }
-        .modal { max-width: 400px; width: 90%; }
-        .modal h3 { margin-bottom: 1rem; }
-        .modal p { margin-bottom: 0.5rem; font-size: 0.9rem; }
-        .modal button { margin-top: 1rem; }
-      `}</style>
     </div>
   );
 }

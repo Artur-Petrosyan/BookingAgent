@@ -1,22 +1,17 @@
 import { Router } from 'express';
 import { Client } from '../models/Client.js';
 import { Booking } from '../models/Booking.js';
-import { authenticate } from '../middleware/auth.js';
+import { tenantContext } from '../middleware/tenant.js';
 import { asyncHandler, createError } from '../middleware/errorHandler.js';
 
 const router = Router({ mergeParams: true });
 
-router.use(authenticate);
-
-function getBusinessId(req) {
-  if (req.user.role === 'business_admin') return req.user.businessId;
-  return req.params.businessId;
-}
+router.use(tenantContext);
 
 router.get(
   '/',
   asyncHandler(async (req, res) => {
-    const clients = await Client.find({ businessId: getBusinessId(req) })
+    const clients = await Client.find({ businessId: req.businessId })
       .sort({ updatedAt: -1 })
       .limit(200);
     res.json({ clients });
@@ -28,7 +23,7 @@ router.get(
   asyncHandler(async (req, res) => {
     const client = await Client.findOne({
       _id: req.params.id,
-      businessId: getBusinessId(req),
+      businessId: req.businessId,
     });
     if (!client) throw createError('Client not found', 404);
 

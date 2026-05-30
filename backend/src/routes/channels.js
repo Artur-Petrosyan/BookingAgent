@@ -18,7 +18,6 @@ router.post(
       clientData,
     });
 
-    const adapter = getChannelAdapter('web');
     res.json({
       reply: result.reply,
       handoff: result.handoff,

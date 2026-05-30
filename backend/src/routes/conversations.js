@@ -1,23 +1,18 @@
 import { Router } from 'express';
 import { Conversation } from '../models/Conversation.js';
-import { authenticate } from '../middleware/auth.js';
+import { tenantContext } from '../middleware/tenant.js';
 import { asyncHandler, createError } from '../middleware/errorHandler.js';
 import { adminReply } from '../services/conversationService.js';
 import { getChannelAdapter } from '../channels/index.js';
 
 const router = Router({ mergeParams: true });
 
-router.use(authenticate);
-
-function getBusinessId(req) {
-  if (req.user.role === 'business_admin') return req.user.businessId;
-  return req.params.businessId;
-}
+router.use(tenantContext);
 
 router.get(
   '/',
   asyncHandler(async (req, res) => {
-    const filter = { businessId: getBusinessId(req) };
+    const filter = { businessId: req.businessId };
     if (req.query.status) filter.status = req.query.status;
     const conversations = await Conversation.find(filter)
       .populate('clientId', 'name phone email')
@@ -32,7 +27,7 @@ router.get(
   asyncHandler(async (req, res) => {
     const conversation = await Conversation.findOne({
       _id: req.params.id,
-      businessId: getBusinessId(req),
+      businessId: req.businessId,
     }).populate('clientId', 'name phone email stats');
     if (!conversation) throw createError('Conversation not found', 404);
     res.json({ conversation });
@@ -68,7 +63,7 @@ router.post(
   '/:id/resolve-handoff',
   asyncHandler(async (req, res) => {
     const conversation = await Conversation.findOneAndUpdate(
-      { _id: req.params.id, businessId: getBusinessId(req) },
+      { _id: req.params.id, businessId: req.businessId },
       { status: 'active', handoffReason: '' },
       { new: true }
     );
