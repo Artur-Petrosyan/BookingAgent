@@ -1,11 +1,5 @@
+import { QUICK_PROMPTS } from '../../../../constants/agent.js';
 import styles from '../../styles.module.less';
-
-const QUICK_PROMPTS = [
-  'Где вы находитесь?',
-  'Какие услуги и цены?',
-  'Хочу записаться на стрижку завтра',
-  'Есть свободное время в пятницу?',
-];
 
 export default function QuickPrompts({ disabled, onPick }) {
   return (

@@ -1,5 +1,3 @@
-export const HOURS = Array.from({ length: 12 }, (_, i) => i + 8);
-
 export function startOfWeek(date) {
   const d = new Date(date);
   const day = d.getDay();

@@ -1,18 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { NAV_ITEMS } from '../../constants/nav.js';
 import styles from './styles.module.less';
-
-const navItems = [
-  { to: '/', label: 'Дашборд', end: true },
-  { to: '/calendar', label: 'Календарь' },
-  { to: '/bookings', label: 'Брони' },
-  { to: '/inbox', label: 'Входящие' },
-  { to: '/agent-test', label: 'Тест AI' },
-  { to: '/services', label: 'Услуги' },
-  { to: '/specialists', label: 'Специалисты' },
-  { to: '/faq', label: 'FAQ' },
-  { to: '/clients', label: 'Клиенты' },
-];
 
 function navLinkClass({ isActive }) {
   return `${styles['nav-link']} ${isActive ? styles.active : ''}`;
@@ -30,7 +19,7 @@ export default function Layout() {
           BookinAgent
         </div>
         <nav className={styles['sidebar-nav']}>
-          {navItems.map((item) => (
+          {NAV_ITEMS.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass}>
               {item.label}
             </NavLink>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { tenantApi } from '../../api/client.js';
+import { BOOKING_STATUS_FILTERS } from '../../constants/booking.js';
 
 export default function BookingsPage() {
   const [bookings, setBookings] = useState([]);
@@ -24,7 +25,7 @@ export default function BookingsPage() {
       </header>
 
       <div style={{ marginBottom: '1rem', display: 'flex', gap: '0.5rem' }}>
-        {['', 'reserved', 'confirmed', 'cancelled', 'expired'].map((s) => (
+        {BOOKING_STATUS_FILTERS.map((s) => (
           <button
             key={s || 'all'}
             type="button"

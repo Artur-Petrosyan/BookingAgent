@@ -1,14 +1,13 @@
+import { WEEKDAYS_SHORT } from '../../../../constants/calendar.js';
 import { formatKey, getBookingBlocks } from '../../calendarUtils.js';
 import styles from '../../styles.module.less';
-
-const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 
 export default function MonthView({ monthDays, cursor, bookings, onSelectDay }) {
   const cursorKey = formatKey(cursor);
 
   return (
     <div className={styles['month-grid']}>
-      {WEEKDAYS.map((d) => (
+      {WEEKDAYS_SHORT.map((d) => (
         <div key={d} className={styles['month-header']}>{d}</div>
       ))}
       {monthDays.map((day, i) => {

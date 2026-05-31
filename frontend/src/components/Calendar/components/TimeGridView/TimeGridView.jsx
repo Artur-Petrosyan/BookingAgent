@@ -1,4 +1,5 @@
-import { HOURS, formatKey, getBookingBlocks } from '../../calendarUtils.js';
+import { DAY_HOURS } from '../../../../constants/calendar.js';
+import { formatKey, getBookingBlocks } from '../../calendarUtils.js';
 import styles from '../../styles.module.less';
 
 function EventBlock({ block, onSelectBooking }) {
@@ -27,7 +28,7 @@ function DayColumn({ day, view, bookings, onSelectBooking }) {
         </div>
       )}
       <div className={styles['day-col-body']}>
-        {HOURS.map((h) => (
+        {DAY_HOURS.map((h) => (
           <div key={h} className={styles['hour-slot']} />
         ))}
         {blocks.map((block) => (
@@ -42,7 +43,7 @@ export default function TimeGridView({ view, days, bookings = [], onSelectBookin
   return (
     <div className={`${styles['time-grid']} ${view === 'week' ? styles.week : styles.day}`}>
       <div className={styles['time-col']}>
-        {HOURS.map((h) => (
+        {DAY_HOURS.map((h) => (
           <div key={h} className={styles['time-label']}>{h}:00</div>
         ))}
       </div>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import Calendar from '../../components/Calendar/Calendar.jsx';
 import { tenantApi } from '../../api/client.js';
+import { CALENDAR_VIEWS, CALENDAR_VIEW_LABELS } from '../../constants/calendar.js';
+import { CANCELLABLE_STATUSES } from '../../constants/booking.js';
 import styles from './styles.module.less';
 
 export default function CalendarPage() {
@@ -34,14 +36,14 @@ export default function CalendarPage() {
           <p>День / неделя / месяц</p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem' }}>
-          {['day', 'week', 'month'].map((v) => (
+          {CALENDAR_VIEWS.map((v) => (
             <button
               key={v}
               type="button"
               className={view === v ? 'btn-primary' : 'btn-ghost'}
               onClick={() => setView(v)}
             >
-              {v === 'day' ? 'День' : v === 'week' ? 'Неделя' : 'Месяц'}
+              {CALENDAR_VIEW_LABELS[v]}
             </button>
           ))}
         </div>
@@ -68,7 +70,7 @@ export default function CalendarPage() {
             {selected.services?.map((s, i) => (
               <p key={i}>{new Date(s.startAt).toLocaleString('ru')}</p>
             ))}
-            {['reserved', 'confirmed'].includes(selected.status) && (
+            {CANCELLABLE_STATUSES.includes(selected.status) && (
               <button type="button" className="btn-danger" onClick={() => cancel(selected._id)}>
                 Отменить
               </button>
