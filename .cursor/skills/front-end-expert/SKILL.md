@@ -133,7 +133,18 @@ export function useApi(fetcher, deps = []) {
 
 ## Styling & UI
 
-- Keep one consistent styling approach across the app; don't mix many paradigms. Co-locate component styles with the component.
+- **Styling approach: CSS Modules in LESS** (`styles.module.less`), co-located with each component/page. Global-only styles (resets, design tokens, app-wide) live in `src/styles/*.css`. Follow the folder-per-unit layout in the `architecture` skill. `less` is installed; Vite handles `.less`/`.module.less` natively.
+- Import scoped styles as a module and reference classes by key:
+
+```jsx
+import styles from './styles.module.less';
+
+export default function BookingCard({ booking }) {
+  return <article className={styles.card}>{booking.clientName}</article>;
+}
+```
+
+- Don't mix many styling paradigms. Create a `styles.module.less` only when the unit actually has CSS — no empty style files.
 - Use a small set of shared design tokens (spacing, colors) instead of ad-hoc magic values scattered in JSX.
 - Make layouts responsive (the admin UI and the widget render in different contexts); test narrow viewports.
 - Prefer CSS for animation/visibility over conditionally mounting/unmounting when it avoids layout thrash.
