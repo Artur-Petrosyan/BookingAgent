@@ -107,8 +107,8 @@ export async function expireBooking(bookingId) {
   return booking;
 }
 
-export async function cancelBooking(bookingId, reason = '') {
-  const booking = await Booking.findById(bookingId);
+export async function cancelBooking(bookingId, businessId, reason = '') {
+  const booking = await Booking.findOne({ _id: bookingId, businessId });
   if (!booking) throw createError('Booking not found', 404);
   if (['cancelled', 'expired'].includes(booking.status)) {
     throw createError('Booking already closed', 400);
@@ -128,8 +128,8 @@ export async function cancelBooking(bookingId, reason = '') {
   return { booking, reason };
 }
 
-export async function rescheduleBooking(bookingId, newServices) {
-  const booking = await Booking.findById(bookingId);
+export async function rescheduleBooking(bookingId, businessId, newServices) {
+  const booking = await Booking.findOne({ _id: bookingId, businessId });
   if (!booking) throw createError('Booking not found', 404);
   if (!['reserved', 'confirmed'].includes(booking.status)) {
     throw createError('Cannot reschedule this booking', 400);
@@ -146,8 +146,8 @@ export async function rescheduleBooking(bookingId, newServices) {
   return booking;
 }
 
-export async function markAttendance(bookingId, attended) {
-  const booking = await Booking.findById(bookingId);
+export async function markAttendance(bookingId, businessId, attended) {
+  const booking = await Booking.findOne({ _id: bookingId, businessId });
   if (!booking) throw createError('Booking not found', 404);
 
   booking.attended = attended;

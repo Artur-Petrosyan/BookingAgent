@@ -29,10 +29,18 @@ router.get(
       if (req.query.to) filter['services.0.startAt'].$lte = new Date(req.query.to);
     }
 
-    const bookings = await Booking.find(filter)
-      .populate('clientId', 'name phone email stats')
-      .sort({ 'services.0.startAt': 1 });
-    res.json({ bookings });
+    const limit = Math.min(Number(req.query.limit) || 100, 200);
+    const skip = Math.max(Number(req.query.skip) || 0, 0);
+
+    const [bookings, total] = await Promise.all([
+      Booking.find(filter)
+        .populate('clientId', 'name phone email stats')
+        .sort({ 'services.0.startAt': 1 })
+        .skip(skip)
+        .limit(limit),
+      Booking.countDocuments(filter),
+    ]);
+    res.json({ bookings, total, limit, skip });
   })
 );
 
@@ -58,9 +66,18 @@ router.get(
 router.post(
   '/',
   asyncHandler(async (req, res) => {
+    const { branchId, clientId, conversationId, services } = req.body;
+    if (!branchId) throw createError('branchId required');
+    if (!clientId) throw createError('clientId required');
+    if (!Array.isArray(services) || services.length === 0) {
+      throw createError('services must be a non-empty array');
+    }
     const booking = await createReservation({
       businessId: req.businessId,
-      ...req.body,
+      branchId,
+      clientId,
+      conversationId,
+      services,
       createdBy: 'admin',
     });
     res.status(201).json({ booking });
@@ -70,7 +87,7 @@ router.post(
 router.post(
   '/:id/cancel',
   asyncHandler(async (req, res) => {
-    const result = await cancelBooking(req.params.id, req.body.reason);
+    const result = await cancelBooking(req.params.id, req.businessId, req.body.reason);
     res.json(result);
   })
 );
@@ -78,7 +95,7 @@ router.post(
 router.post(
   '/:id/reschedule',
   asyncHandler(async (req, res) => {
-    const booking = await rescheduleBooking(req.params.id, req.body.services);
+    const booking = await rescheduleBooking(req.params.id, req.businessId, req.body.services);
     res.json({ booking });
   })
 );
@@ -88,7 +105,7 @@ router.post(
   asyncHandler(async (req, res) => {
     const { attended } = req.body;
     if (typeof attended !== 'boolean') throw createError('attended boolean required');
-    const booking = await markAttendance(req.params.id, attended);
+    const booking = await markAttendance(req.params.id, req.businessId, attended);
     res.json({ booking });
   })
 );
