@@ -133,7 +133,7 @@ export function useApi(fetcher, deps = []) {
 
 ## Styling & UI
 
-- **Styling approach: CSS Modules in LESS** (`styles.module.less`), co-located with each component/page. Global-only styles (resets, design tokens, app-wide) live in `src/styles/*.css`. Follow the folder-per-unit layout in the `architecture` skill. `less` is installed; Vite handles `.less`/`.module.less` natively.
+- **Styling approach: CSS Modules in LESS** (`styles.module.less`), co-located with each component/page. Global-only styles (resets, design tokens, app-wide) live in `src/styles/*.css`. Follow the folder-per-unit layout in the `front-end-architecture` skill. `less` is installed; Vite handles `.less`/`.module.less` natively.
 - Import scoped styles as a module and reference classes by key:
 
 ```jsx

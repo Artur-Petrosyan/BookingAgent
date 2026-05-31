@@ -1,19 +1,19 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext.jsx';
-import LoginPage from './pages/LoginPage.jsx';
-import Layout from './components/Layout.jsx';
-import DashboardPage from './pages/DashboardPage.jsx';
-import CalendarPage from './pages/CalendarPage.jsx';
-import BookingsPage from './pages/BookingsPage.jsx';
-import InboxPage from './pages/InboxPage.jsx';
-import ServicesPage from './pages/ServicesPage.jsx';
-import SpecialistsPage from './pages/SpecialistsPage.jsx';
-import FaqPage from './pages/FaqPage.jsx';
-import ClientsPage from './pages/ClientsPage.jsx';
-import AgentTestPage from './pages/AgentTestPage.jsx';
-import SuperAdminPage from './pages/SuperAdminPage.jsx';
-import WidgetPage from './pages/WidgetPage.jsx';
-import PayPage from './pages/PayPage.jsx';
+import LoginPage from './pages/LoginPage/LoginPage.jsx';
+import Layout from './components/Layout/Layout.jsx';
+import DashboardPage from './pages/DashboardPage/DashboardPage.jsx';
+import CalendarPage from './pages/CalendarPage/CalendarPage.jsx';
+import BookingsPage from './pages/BookingsPage/BookingsPage.jsx';
+import InboxPage from './pages/InboxPage/InboxPage.jsx';
+import ServicesPage from './pages/ServicesPage/ServicesPage.jsx';
+import SpecialistsPage from './pages/SpecialistsPage/SpecialistsPage.jsx';
+import FaqPage from './pages/FaqPage/FaqPage.jsx';
+import ClientsPage from './pages/ClientsPage/ClientsPage.jsx';
+import AgentTestPage from './pages/AgentTestPage/AgentTestPage.jsx';
+import SuperAdminPage from './pages/SuperAdminPage/SuperAdminPage.jsx';
+import WidgetPage from './pages/WidgetPage/WidgetPage.jsx';
+import PayPage from './pages/PayPage/PayPage.jsx';
 
 function PrivateRoute({ children, roles }) {
   const { user, loading } = useAuth();
